@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Détails du patient</title>
+</head>
+<body>
+<h2>Patient : {{ patient.get_full_name|default:patient.username }}</h2>
+<ul>
+    <li>Nom d'utilisateur : {{ patient.username }}</li>
+    <li>Prénom : {{ patient.first_name }}</li>
+    <li>Nom : {{ patient.last_name }}</li>
+    <li>Email : {{ patient.email }}</li>
+    <li>CIN : {{ patient.national_id }}</li>
+    <li>Téléphone : {{ patient.phone }}</li>
+    <li>Date de naissance : {{ patient.birth_date }}</li>
+</ul>
+<p>
+    <a href="{% url 'account:patients_list' %}">← Retour à la liste</a> |
+    <a href="{% url 'account:patient_update' patient.id %}">Modifier</a>
+</p>
+</body>
+</html>

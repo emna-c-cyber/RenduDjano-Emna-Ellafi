@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Liste des médecins</title>
+</head>
+<body>
+<h2>Liste des médecins</h2>
+<p><a href="{% url 'account:doctor_create' %}">+ Ajouter un médecin</a></p>
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>Prénom</th>
+        <th>Nom</th>
+        <th>Email</th>
+        <th>N° d'inscription</th>
+        <th>Spécialités</th>
+        <th>Actions</th>
+    </tr>
+    {% for doctor in doctors %}
+    <tr>
+        <td>{{ doctor.first_name }}</td>
+        <td>{{ doctor.last_name }}</td>
+        <td>{{ doctor.email }}</td>
+        <td>{{ doctor.license_number }}</td>
+        <td>{{ doctor.specialties.all|join:", " }}</td>
+        <td>
+            <a href="{% url 'account:doctor_details' doctor.id %}">Détails</a> |
+            <a href="{% url 'account:doctor_update' doctor.id %}">Modifier</a> |
+            <a href="{% url 'account:doctor_delete' doctor.id %}">Supprimer</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">Aucun médecin enregistré.</td></tr>
+    {% endfor %}
+</table>
+</body>
+</html>

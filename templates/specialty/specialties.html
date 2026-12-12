@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Liste des spécialités</title>
+</head>
+<body>
+<h2>Liste des spécialités</h2>
+<p><a href="{% url 'account:specialty_create' %}">+ Ajouter une spécialité</a></p>
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>Nom</th>
+        <th>Actions</th>
+    </tr>
+    {% for specialty in specialties %}
+    <tr>
+        <td>{{ specialty.name }}</td>
+        <td>
+            <a href="{% url 'account:specialty_update' specialty.id %}">Modifier</a> |
+            <a href="{% url 'account:specialty_delete' specialty.id %}">Supprimer</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="2">Aucune spécialité enregistrée.</td></tr>
+    {% endfor %}
+</table>
+</body>
+</html>
