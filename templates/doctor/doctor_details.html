@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Détails du médecin</title>
+</head>
+<body>
+<h2>Médecin : {{ doctor.get_full_name|default:doctor.username }}</h2>
+<ul>
+    <li>Nom d'utilisateur : {{ doctor.username }}</li>
+    <li>Prénom : {{ doctor.first_name }}</li>
+    <li>Nom : {{ doctor.last_name }}</li>
+    <li>Email : {{ doctor.email }}</li>
+    <li>N° d'inscription : {{ doctor.license_number }}</li>
+    <li>Spécialités :
+        <ul>
+            {% for specialty in doctor.specialties.all %}
+                <li>{{ specialty.name }}</li>
+            {% empty %}
+                <li>Aucune</li>
+            {% endfor %}
+        </ul>
+    </li>
+</ul>
+<p>
+    <a href="{% url 'account:doctors_list' %}">← Retour à la liste</a> |
+    <a href="{% url 'account:doctor_update' doctor.id %}">Modifier</a>
+</p>
+</body>
+</html>

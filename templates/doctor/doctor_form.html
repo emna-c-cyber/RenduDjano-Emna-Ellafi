@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Médecin</title>
+</head>
+<body>
+<h2>Ajouter / Modifier un médecin</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enregistrer</button>
+</form>
+<p><a href="{% url 'account:doctors_list' %}">← Retour à la liste</a></p>
+</body>
+</html>
